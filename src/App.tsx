@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { ref, onValue } from 'firebase/database';
-import { initFirebase, isFirebaseConfigured } from './firebase/config';
+import { getEnvFirebaseConfig, initFirebase, isFirebaseConfigured } from './firebase/config';
 import { attachPresence, upsertUserProfile } from './firebase/userService';
 import { LobbyPanel } from './components/LobbyPanel';
 import { TableTennisArena } from './components/TableTennisArena';
@@ -22,6 +22,7 @@ type ActiveGameSession =
     };
 
 export function App() {
+  const hasEnvFirebase = Boolean(getEnvFirebaseConfig());
   const [firebaseReady, setFirebaseReady] = useState(() => isFirebaseConfigured());
   const [configVersion, setConfigVersion] = useState(0);
   const [showConfigModal, setShowConfigModal] = useState(false);
@@ -135,21 +136,24 @@ export function App() {
               >
                 CRT: {scanlines ? 'ON' : 'OFF'}
               </button>
-              <button
-                className="retro-btn retro-btn-dark"
-                style={{ fontSize: 9, padding: '7px 10px' }}
-                onClick={() => {
-                  retroAudio.play('click');
-                  setShowConfigModal(true);
-                }}
-              >
-                SYSTEM CONFIG
-              </button>
+              {!hasEnvFirebase && (
+                <button
+                  className="retro-btn retro-btn-dark"
+                  style={{ fontSize: 9, padding: '7px 10px' }}
+                  onClick={() => {
+                    retroAudio.play('click');
+                    setShowConfigModal(true);
+                  }}
+                >
+                  SYSTEM CONFIG
+                </button>
+              )}
             </div>
           </header>
 
           <LobbyPanel
             firebaseReady={firebaseReady}
+            showConfigButton={!hasEnvFirebase}
             authUser={authUser}
             profile={profile}
             onOpenConfig={() => setShowConfigModal(true)}

@@ -28,6 +28,7 @@ import type {
 
 interface LobbyPanelProps {
   firebaseReady: boolean;
+  showConfigButton?: boolean;
   authUser: User | null;
   profile: UserProfile | null;
   onOpenConfig: () => void;
@@ -37,6 +38,7 @@ interface LobbyPanelProps {
 
 export function LobbyPanel({
   firebaseReady,
+  showConfigButton = true,
   authUser,
   profile,
   onOpenConfig,
@@ -268,9 +270,11 @@ export function LobbyPanel({
               <h2 className="pixel-title" style={{ margin: 0, fontSize: 12, color: 'var(--neon-cyan)' }}>
                 {authUser ? 'O\'YINCHI PROFILI' : 'TIZIMGA KIRISH (AUTH)'}
               </h2>
-              <button className="retro-btn retro-btn-dark" style={{ fontSize: 9, padding: '6px 9px' }} onClick={onOpenConfig}>
-                FIREBASE SOZLASH
-              </button>
+              {showConfigButton && (
+                <button className="retro-btn retro-btn-dark" style={{ fontSize: 9, padding: '6px 9px' }} onClick={onOpenConfig}>
+                  FIREBASE SOZLASH
+                </button>
+              )}
             </div>
 
             {!firebaseReady ? (

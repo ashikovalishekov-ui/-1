@@ -9,25 +9,62 @@ let appInstance: FirebaseApp | null = null;
 let authInstance: Auth | null = null;
 let dbInstance: Database | null = null;
 
-export function getEnvFirebaseConfig(): FirebaseConfigData | null {
-  const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
-  const authDomain = import.meta.env.VITE_FIREBASE_AUTH_DOMAIN;
-  const databaseURL = import.meta.env.VITE_FIREBASE_DATABASE_URL;
-  const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID;
-  const appId = import.meta.env.VITE_FIREBASE_APP_ID;
+function cleanEnv(val: string | undefined): string {
+  if (!val) return '';
+  return val.trim().replace(/^['"`]+|['"`,;]+$/g, '').trim();
+}
 
-  if (!apiKey || !databaseURL || !projectId || apiKey === 'your_api_key_here') {
+export function getEnvFirebaseConfig(): FirebaseConfigData | null {
+  const apiKey = cleanEnv(
+    import.meta.env.VITE_FIREBASE_API_KEY ||
+      import.meta.env.VITE_FIRBASE_API_KEY ||
+      import.meta.env.VITE_FIRBAS_API_KEY
+  );
+  const authDomain = cleanEnv(
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ||
+      import.meta.env.VITE_FIRBASE_AUTH_DOMAIN ||
+      import.meta.env.VITE_FIRBAS_AUTH_DOMAIN
+  );
+  const rawDatabaseURL = cleanEnv(
+    import.meta.env.VITE_FIREBASE_DATABASE_URL ||
+      import.meta.env.VITE_FIRBASE_DATABASE_URL ||
+      import.meta.env.VITE_FIRBAS_DATABASE_URL
+  );
+  const projectId = cleanEnv(
+    import.meta.env.VITE_FIREBASE_PROJECT_ID ||
+      import.meta.env.VITE_FIRBASE_PROJECT_ID ||
+      import.meta.env.VITE_FIRBAS_PROJECT_ID
+  );
+  const storageBucket = cleanEnv(
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET ||
+      import.meta.env.VITE_FIRBASE_STORAGE_BUCKET ||
+      import.meta.env.VITE_FIRBAS_STORAGE_BUCKET
+  );
+  const messagingSenderId = cleanEnv(
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ||
+      import.meta.env.VITE_FIRBASE_MESSAGING_SENDER_ID ||
+      import.meta.env.VITE_FIRBAS_MESSAGING_SENDER_ID
+  );
+  const appId = cleanEnv(
+    import.meta.env.VITE_FIREBASE_APP_ID ||
+      import.meta.env.VITE_FIRBASE_APP_ID ||
+      import.meta.env.VITE_FIRBAS_APP_ID
+  );
+
+  if (!apiKey || !projectId || apiKey === 'your_api_key_here' || projectId === 'your_project_id') {
     return null;
   }
+
+  const databaseURL = rawDatabaseURL || `https://${projectId}-default-rtdb.firebaseio.com`;
 
   return {
     apiKey,
     authDomain: authDomain || `${projectId}.firebaseapp.com`,
     databaseURL,
     projectId,
-    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
-    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
-    appId: appId || '',
+    storageBucket,
+    messagingSenderId,
+    appId,
   };
 }
 
