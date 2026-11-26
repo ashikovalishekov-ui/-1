@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { ref, onValue } from 'firebase/database';
-import { getEnvFirebaseConfig, initFirebase, isFirebaseConfigured } from './firebase/config';
+import { hasBuiltInFirebaseConfig, initFirebase, isFirebaseConfigured } from './firebase/config';
 import { attachPresence, upsertUserProfile } from './firebase/userService';
 import { LobbyPanel } from './components/LobbyPanel';
 import { TableTennisArena } from './components/TableTennisArena';
@@ -22,7 +22,7 @@ type ActiveGameSession =
     };
 
 export function App() {
-  const hasEnvFirebase = Boolean(getEnvFirebaseConfig());
+  const hasEnvFirebase = hasBuiltInFirebaseConfig();
   const [firebaseReady, setFirebaseReady] = useState(() => isFirebaseConfigured());
   const [configVersion, setConfigVersion] = useState(0);
   const [showConfigModal, setShowConfigModal] = useState(false);

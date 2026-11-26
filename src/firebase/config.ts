@@ -5,6 +5,16 @@ import type { FirebaseConfigData } from '../types/game';
 
 const STORAGE_KEY = 'pp94_firebase_config';
 
+const DEFAULT_FIREBASE_CONFIG: FirebaseConfigData = {
+  apiKey: 'AIzaSyAfA-IF3G_Auni6mLgCgUOOnfG0x_BviJ0',
+  authDomain: 'webrtc-p.firebaseapp.com',
+  databaseURL: 'https://webrtc-p-default-rtdb.firebaseio.com',
+  projectId: 'webrtc-p',
+  storageBucket: 'webrtc-p.firebasestorage.app',
+  messagingSenderId: '711692478182',
+  appId: '1:711692478182:web:8fc06ca35662302e353d27',
+};
+
 let appInstance: FirebaseApp | null = null;
 let authInstance: Auth | null = null;
 let dbInstance: Database | null = null;
@@ -91,7 +101,11 @@ export function getSavedFirebaseConfig(): FirebaseConfigData | null {
 }
 
 export function getActiveFirebaseConfig(): FirebaseConfigData | null {
-  return getEnvFirebaseConfig() ?? getSavedFirebaseConfig();
+  return getEnvFirebaseConfig() ?? getSavedFirebaseConfig() ?? DEFAULT_FIREBASE_CONFIG;
+}
+
+export function hasBuiltInFirebaseConfig(): boolean {
+  return Boolean(getEnvFirebaseConfig() ?? DEFAULT_FIREBASE_CONFIG);
 }
 
 export function isFirebaseConfigured(): boolean {
